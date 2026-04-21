@@ -2,15 +2,11 @@
 
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 
-
-
 # generate random number
 SECRET_NUMBER=$(( RANDOM % 1000 + 1 ))
 
 echo "Enter your username:"
 read USERNAME
-
-
 
 # check user
 USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$USERNAME'")
@@ -29,13 +25,9 @@ else
   echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
 fi
 
-
-
 echo "Guess the secret number between 1 and 1000:"
 
 GUESS_COUNT=0
-
-
 
 while true
 do
