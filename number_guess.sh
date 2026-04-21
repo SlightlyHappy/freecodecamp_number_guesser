@@ -10,6 +10,8 @@ SECRET_NUMBER=$(( RANDOM % 1000 + 1 ))
 echo "Enter your username:"
 read USERNAME
 
+
+
 # check user
 USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$USERNAME'")
 
